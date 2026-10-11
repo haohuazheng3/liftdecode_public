@@ -19,11 +19,11 @@ export async function generateMetadata(props: PageProps<"/tools/[slug]">): Promi
   if (!t) return {};
   const path = `/tools/${t.slug}`;
   return {
-    title: pageTitle(t.title),
+    title: pageTitle(t.seoTitle || t.title),
     description: t.description,
     alternates: { canonical: path },
     openGraph: {
-      title: t.title,
+      title: t.seoTitle || t.title,
       description: t.description,
       url: `${APP_URL}${path}`,
       images: t.image ? [{ url: `${t.image.src}?auto=compress&cs=tinysrgb&w=1200`, alt: t.image.alt }] : undefined,

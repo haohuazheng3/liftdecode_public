@@ -20,12 +20,12 @@ export async function generateMetadata(props: PageProps<"/blog/[category]/[slug]
   const path = `/blog/${post.category}/${post.slug}`;
   const ogImage = post.image ? [{ url: `${post.image.src}?auto=compress&cs=tinysrgb&w=1200`, alt: post.image.alt }] : undefined;
   return {
-    title: pageTitle(post.title),
+    title: pageTitle(post.seoTitle || post.title),
     description: post.description,
     alternates: { canonical: path },
     openGraph: {
       type: "article",
-      title: post.title,
+      title: post.seoTitle || post.title,
       description: post.description,
       url: `${APP_URL}${path}`,
       publishedTime: `${post.publishedAt}T00:00:00Z`,

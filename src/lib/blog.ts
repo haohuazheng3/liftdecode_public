@@ -31,6 +31,8 @@ export type Post = {
   slug: string;
   category: string;
   title: string;
+  /** optional search-result title (the <title>); the H1 stays `title` */
+  seoTitle: string;
   description: string;
   publishedAt: string;
   updatedAt: string;
@@ -62,10 +64,10 @@ export const CATEGORIES: Category[] = [
   {
     slug: "plateaus",
     title: "Plateaus",
-    h1: "Workout Plateau: Why Progress Stops and What to Fix First",
-    keyword: "workout plateau",
+    h1: "Gym Plateau: What It Means and the 4 Things to Check",
+    keyword: "gym plateau",
     description:
-      "Why a workout plateau happens, how to tell a real stall from a bad month, and which variable to change first so the bar and the mirror start moving again.",
+      "What a gym plateau means, how to tell a real stall from a bad month, the four usual causes, and which one to fix first so your lifts and size move again.",
     intro:
       "A plateau is information, not a verdict. Almost every stall traces back to one or two things that stopped scaling, and the fix is rarely the thing you tried first.",
   },
@@ -102,10 +104,10 @@ export const CATEGORIES: Category[] = [
   {
     slug: "strength",
     title: "Strength standards",
-    h1: "Strength Standards: How Strong Are You, Really?",
+    h1: "Strength Standards by Bodyweight: Bench, Squat, Deadlift",
     keyword: "strength standards",
     description:
-      "Strength standards and averages for the bench press, squat, deadlift and pull-ups, with the data behind every number and what to do when your lifts stall.",
+      "Strength standards by bodyweight for the bench, squat and deadlift, for men and women: what each level means, the averages, and a test that rates your lifts.",
     intro:
       "Numbers are only useful if you know who they describe. Every standard here says where it comes from, and what to do if you are stuck below it.",
   },
@@ -184,6 +186,7 @@ function parsePost(category: string, file: string): Post | null {
     slug,
     category,
     title,
+    seoTitle: typeof data.seoTitle === "string" ? data.seoTitle.trim() : "",
     description,
     publishedAt,
     updatedAt: updatedAt < publishedAt ? publishedAt : updatedAt,

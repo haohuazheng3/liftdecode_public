@@ -10,6 +10,7 @@ import {
   HowItWorks,
   Pricing,
   FaqTeaser,
+  FreeChecks,
   FinalCta,
 } from "@/components/marketing";
 
@@ -37,6 +38,7 @@ export default function HomePage() {
         <FindingExcerpt />
         <HowItWorks />
         <Pricing />
+        <FreeChecks />
         <FaqTeaser />
         <FinalCta />
       </div>

@@ -11,6 +11,8 @@ export type ToolPage = {
   slug: string;
   name: string;
   title: string;
+  /** optional search-result title (the <title>); the H1 stays `title` */
+  seoTitle: string;
   description: string;
   publishedAt: string;
   updatedAt: string;
@@ -57,6 +59,7 @@ function loadAll(): ToolPage[] {
       slug,
       name,
       title,
+      seoTitle: typeof data.seoTitle === "string" ? data.seoTitle.trim() : "",
       description,
       publishedAt,
       updatedAt: updatedAt < publishedAt ? publishedAt : updatedAt,

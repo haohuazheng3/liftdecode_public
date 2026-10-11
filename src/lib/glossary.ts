@@ -3,14 +3,18 @@ import { readCollection, toDateString, toImage, toStringArray, type ContentImage
 
 /**
  * Glossary terms: `content/glossary/<slug>.md` with frontmatter
- * `{ term, title, description, short, publishedAt, updatedAt?, keyword?, image?, related?, draft? }`.
+ * `{ term, title, seoTitle?, description, verdict?, short, publishedAt, updatedAt?, keyword?, image?, related?, draft? }`.
  * `short` is the one-sentence definition used on the A–Z hub and in DefinedTerm JSON-LD.
  */
 export type GlossaryTerm = {
   slug: string;
   term: string;
   title: string;
+  /** optional search-result title (the <title>); the H1 stays `title` */
+  seoTitle: string;
   description: string;
+  /** optional short answer shown first in a conclusion card (B-level decision layout) */
+  verdict: string;
   short: string;
   publishedAt: string;
   updatedAt: string;
@@ -38,7 +42,9 @@ function loadAll(): GlossaryTerm[] {
       slug,
       term,
       title,
+      seoTitle: typeof data.seoTitle === "string" ? data.seoTitle.trim() : "",
       description,
+      verdict: typeof data.verdict === "string" ? data.verdict.trim() : "",
       short,
       publishedAt,
       updatedAt: updatedAt < publishedAt ? publishedAt : updatedAt,

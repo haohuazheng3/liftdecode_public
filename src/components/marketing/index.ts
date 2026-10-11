@@ -7,6 +7,7 @@ export { FindingExcerpt } from "./FindingExcerpt";
 export { HowItWorks } from "./HowItWorks";
 export { Pricing } from "./Pricing";
 export { FaqTeaser } from "./FaqTeaser";
+export { FreeChecks } from "./FreeChecks";
 export { FinalCta } from "./FinalCta";
 export { SectionHeading } from "./SectionHeading";
 export { Barbell, PLATE } from "./Barbell";

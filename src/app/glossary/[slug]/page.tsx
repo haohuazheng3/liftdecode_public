@@ -18,12 +18,12 @@ export async function generateMetadata(props: PageProps<"/glossary/[slug]">): Pr
   if (!t) return {};
   const path = `/glossary/${t.slug}`;
   return {
-    title: pageTitle(t.title),
+    title: pageTitle(t.seoTitle || t.title),
     description: t.description,
     alternates: { canonical: path },
     openGraph: {
       type: "article",
-      title: t.title,
+      title: t.seoTitle || t.title,
       description: t.description,
       url: `${APP_URL}${path}`,
       images: t.image ? [{ url: `${t.image.src}?auto=compress&cs=tinysrgb&w=1200`, alt: t.image.alt }] : undefined,
@@ -58,6 +58,8 @@ export default async function TermPage(props: PageProps<"/glossary/[slug]">) {
         { href: url, label: t.term },
       ]}
       tag={{ label: "Glossary", href: GLOSSARY_HUB.url }}
+      variant={t.verdict ? "verdict" : "article"}
+      verdict={t.verdict || undefined}
       title={t.title}
       description={t.description}
       publishedAt={t.publishedAt}

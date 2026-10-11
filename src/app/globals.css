@@ -44,9 +44,11 @@
   --animate-pulse-soft: pulse-soft 2.4s ease-in-out infinite;
 
 
+  /* Starts visible, not at 0: content painted at opacity 0 is not counted as the largest paint, and
+     on a slow phone the page read as blank for its first half-second. */
   @keyframes rise {
     from {
-      opacity: 0;
+      opacity: 0.35;
       transform: translateY(10px);
     }
     to {

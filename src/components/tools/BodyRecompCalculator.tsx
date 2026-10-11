@@ -52,6 +52,8 @@ import {
 } from "./shared";
 
 const KEY = "ld_tool_recomp_v1";
+/** Dietary fat, g/kg: mid-range of the 0.5–1.5 g/kg in Iraki et al. 2019 (same as the macro calculator); carbs fill the rest. */
+const FAT_G_PER_KG = 0.9;
 const DEFAULTS = {
   units: "us",
   sex: "male",
@@ -115,6 +117,17 @@ export function BodyRecompCalculator() {
   const maintenance = bmr !== null && bmr > 0 ? maintenanceCalories(bmr, activity) : null;
   const intake = maintenance !== null ? recompCalories(maintenance) : null;
   const leanKg = weightKg !== null && bodyFat.value !== null ? fatFreeMass(weightKg, bodyFat.value) : null;
+  // Macros at the middle of the range, the intake most people start at.
+  const mid = intake ? Math.round((intake.low + intake.high) / 2) : null;
+  const macros =
+    mid !== null && weightKg !== null
+      ? (() => {
+          const protein = RECOMP_PROTEIN.target * weightKg;
+          const fat = FAT_G_PER_KG * weightKg;
+          const carbs = Math.max(0, (mid - protein * 4 - fat * 9) / 4);
+          return { protein, fat, carbs, carbsPerKg: carbs / weightKg };
+        })()
+      : null;
   const outlook = recompOutlook(experience, sex, bodyFat.value);
   const o = OUTLOOK[outlook];
 
@@ -188,7 +201,7 @@ export function BodyRecompCalculator() {
       <ResultPanel label="Recomposition plan">
         {!intake || maintenance === null || weightKg === null || bodyFat.value === null || leanKg === null ? (
           <ResultHint>
-            Fill in age, height, bodyweight and a body-fat estimate to see your recomposition calories and protein.
+            Fill in age, height, bodyweight and a body-fat estimate to see your recomposition calories, protein and macros.
           </ResultHint>
         ) : (
           <>
@@ -214,6 +227,17 @@ export function BodyRecompCalculator() {
               <MiniStat label="Fat mass" value={fmt(fromKg(weightKg - leanKg, unit), 1)} unit={unit} />
             </MiniStats>
 
+            {macros && mid !== null && (
+              <>
+                <SubHeading>Macros at {fmtKcal(mid)} kcal, the middle of your range</SubHeading>
+                <MiniStats>
+                  <MiniStat label="Protein" value={fmt(macros.protein, 0)} unit="g / day" note={`${RECOMP_PROTEIN.target} g/kg`} />
+                  <MiniStat label="Carbs" value={fmt(macros.carbs, 0)} unit="g / day" note={`${fmt(macros.carbsPerKg, 1, true)} g/kg · the rest`} />
+                  <MiniStat label="Dietary fat" value={fmt(macros.fat, 0)} unit="g / day" note={`${FAT_G_PER_KG} g/kg`} />
+                </MiniStats>
+              </>
+            )}
+
             <SubHeading>What to expect</SubHeading>
             <div className="flex flex-col gap-2.5">
               <span className={`tag ${o.tone} self-start`}>{o.tag}</span>
@@ -224,7 +248,7 @@ export function BodyRecompCalculator() {
               deficit and the maintenance option both produced recomposition in trained lifters eating about 2.5 g/kg of
               protein (Vargas-Molina et al. 2026). The protein target is the upper end of Morton et al.&apos;s range,
               which its authors suggest for maximizing muscle gain; these g/kg figures come from studies of mostly lean
-              to average lifters.
+              to average lifters. Fat sits mid-range of Iraki et al.&apos;s 0.5–1.5 g/kg and carbs fill the rest.
             </Note>
 
             <Sources
@@ -235,6 +259,7 @@ export function BodyRecompCalculator() {
                 },
                 { label: "Vargas-Molina et al. 2026, Eur J Appl Physiol", href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13380550/" },
                 { label: "Morton et al. 2018, Br J Sports Med", href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5867436/" },
+                { label: "Iraki et al. 2019, Sports — nutrition for bodybuilders", href: "https://pubmed.ncbi.nlm.nih.gov/31247944/" },
                 { label: "Mifflin et al. 1990, Am J Clin Nutr", href: "https://doi.org/10.1093/ajcn/51.2.241" },
                 { label: "FAO/WHO/UNU Human Energy Requirements", href: "https://www.fao.org/4/y5686e/y5686e07.htm" },
               ]}
