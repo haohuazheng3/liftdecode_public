@@ -1,5 +1,6 @@
 "use client";
 
+import { StallCheckSave } from "@/components/check/StallCheckSave";
 import {
   BENCH_MILESTONES,
   CAUTION_ABOVE_REPS,
@@ -166,6 +167,7 @@ export function BenchPressCalculator() {
                 note={next !== undefined ? `${fmt(next - oneRm, 1)} ${unit} to go` : "Every milestone passed"}
               />
             </MiniStats>
+            <StallCheckSave lift="bench" value={oneRm} unit={unit} basis="estimated max" source="bench-press-calculator" />
 
             <SubHeading>Plate milestones</SubHeading>
             <ul className="space-y-3.5">

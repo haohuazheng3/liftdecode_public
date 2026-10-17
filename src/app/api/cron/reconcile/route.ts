@@ -1,6 +1,7 @@
 import { timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
 import { reconcile } from "@/lib/reconcile";
+import { purgeOldChecks } from "@/lib/stall-check";
 import { captureFromUnknown } from "@/lib/errors";
 
 export const runtime = "nodejs";
@@ -22,7 +23,7 @@ function cronAuthorized(req: Request): boolean {
   return a.length === b.length && timingSafeEqual(a, b);
 }
 
-/** Every 6 hours — Stripe ↔ entitlements safety net (see src/lib/reconcile.ts). */
+/** Every 6 hours — Stripe ↔ entitlements safety net (see src/lib/reconcile.ts), plus stall-check retention. */
 export async function GET(req: Request) {
   if (!process.env.CRON_SECRET) {
     return NextResponse.json({ error: "CRON_SECRET is not configured" }, { status: 503, headers: NO_CACHE });
@@ -32,7 +33,9 @@ export async function GET(req: Request) {
   const started = Date.now();
   try {
     const result = await reconcile();
-    return NextResponse.json({ ok: true, ms: Date.now() - started, ...result }, { headers: NO_CACHE });
+    // Retention for the anonymous calculator stall checks (privacy policy: 400 days).
+    const purgedChecks = await purgeOldChecks();
+    return NextResponse.json({ ok: true, ms: Date.now() - started, ...result, purgedChecks }, { headers: NO_CACHE });
   } catch (e) {
     await captureFromUnknown(e, ROUTE);
     return NextResponse.json(

@@ -1,5 +1,6 @@
 "use client";
 
+import { StallCheckSave } from "@/components/check/StallCheckSave";
 import { useEffect } from "react";
 import { CAUTION_ABOVE_REPS, MAX_REPS, MIN_REPS, headlineOneRepMax, type Sex } from "@/lib/tools/formulas";
 import {
@@ -283,6 +284,21 @@ export function StandardsChecker({ id, eyebrow, lifts, defaultSex = "male", mile
                 }
               />
             </MiniStats>
+            {isReps ? (
+              reps.value !== null && reps.value > 0 && (
+                <StallCheckSave lift="pullups" value={reps.value} unit="reps" basis="max reps" source={`standards-${id}`} />
+              )
+            ) : (
+              oneRm !== null && (
+                <StallCheckSave
+                  lift={lift === "bench" || lift === "squat" || lift === "deadlift" || lift === "dbbench" || lift === "legpress" ? lift : "other"}
+                  value={oneRm}
+                  unit={unit}
+                  basis="estimated max"
+                  source={`standards-${id}`}
+                />
+              )
+            )}
             {ms && milestoneLb !== undefined && (
               <Note>
                 At your bodyweight, a {show(milestoneLb, unit)} {unit} {LIFT_LABEL[lift].toLowerCase()} is{" "}
@@ -531,6 +547,7 @@ export function TotalChecker({ id, eyebrow }: { id: string; eyebrow: string }) {
               {st && <MiniStat label="Total level" value={st.level} note={`Beats ~${st.share}% of logged totals`} />}
               {club && <MiniStat label="1,000 lb at your size" value={club.level} note={`Beats ~${club.share}% at your bodyweight`} />}
             </MiniStats>
+            <StallCheckSave lift="total" value={total} unit={unit} basis="total" source={`total-${id}`} />
             {!st && <Note>Add your bodyweight to see what your total and 1,000 lb mean at your size.</Note>}
             <DiagnoseLink detail={st ? `total:${st.level}` : "total"}>Total stuck short of the goal? Find out why</DiagnoseLink>
             <Sources items={[sourceFor("total"), SL_FAQ]} />

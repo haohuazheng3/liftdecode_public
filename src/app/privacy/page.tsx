@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     "What LiftDecode collects (answers, reports, sign-in email, payment status, analytics), where it lives, who processes it, how long it is kept, how to delete it.",
 };
 
-const LAST_UPDATED = "2026-10-06";
+const LAST_UPDATED = "2026-10-17";
 
 const SECTIONS: LegalSection[] = [
   {
@@ -64,6 +64,13 @@ const SECTIONS: LegalSection[] = [
         </p>
         <h3>Member tools</h3>
         <p>If you use the plateau tracker: the lifts and measurements you log, with dates, units and notes.</p>
+        <h3>Stall checks from the calculators</h3>
+        <p>
+          If you press &ldquo;Save&rdquo; under a calculator result: the lift, the number, its unit, the calculator it came
+          from, the date, and the number you enter when you check in. It is tied to a random link, not to you: no email,
+          no name, no account and no IP address is stored with it. The link is also kept in your own browser so the
+          calculator can show it again. Anyone with the link can open that check, so keep it to yourself.
+        </p>
         <h3>Contact messages</h3>
         <p>
           Name, email and message from the contact form, plus the IP address and browser user-agent that sent it, so
@@ -212,6 +219,10 @@ const SECTIONS: LegalSection[] = [
             <strong>Assessments, reports, plan check-offs, tracker entries</strong> — for as long as your account
             exists. Anonymous assessments that are never claimed by an account are kept so the <code>ld_anon</code>{" "}
             cookie can find them again, and may be deleted after the cookie&rsquo;s 90 days have passed.
+          </li>
+          <li>
+            <strong>Stall checks</strong> — 400 days from the day they were saved, then deleted automatically. Send us
+            the link to have one deleted sooner.
           </li>
           <li>
             <strong>Account</strong> — until you ask us to delete it.

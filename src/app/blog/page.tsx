@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CATEGORIES, getAllPosts } from "@/lib/blog";
+import { CATEGORIES, getListedPosts } from "@/lib/blog";
 import { CategoryCard } from "@/components/blog/CategoryCard";
 import { PostCard } from "@/components/blog/PostCard";
 import { JsonLd } from "@/components/blog/JsonLd";
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
 };
 
 export default function BlogIndex() {
-  const posts = getAllPosts();
+  const posts = getListedPosts();
   const latest = posts.slice(0, 6);
   const featured = lookup(FEATURED);
   const counts = new Map<string, number>();

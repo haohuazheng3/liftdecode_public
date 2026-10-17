@@ -1,4 +1,4 @@
-import { CATEGORIES, getAllPosts } from "@/lib/blog";
+import { CATEGORIES, getListedPosts } from "@/lib/blog";
 import { getAllTerms } from "@/lib/glossary";
 import { getAllToolPages } from "@/lib/tool-pages";
 
@@ -34,7 +34,7 @@ export function siteIndex(): IndexEntry[] {
   for (const c of CATEGORIES) {
     out.push({ url: `/blog/${c.slug}`, title: c.h1, description: c.description, kind: "hub", section: "Blog" });
   }
-  for (const p of getAllPosts()) {
+  for (const p of getListedPosts()) {
     const cat = CATEGORIES.find((c) => c.slug === p.category);
     out.push({
       url: `/blog/${p.category}/${p.slug}`,

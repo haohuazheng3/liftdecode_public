@@ -64,6 +64,7 @@ export const PRIVATE_PATHS: readonly string[] = [
   "/sign-in",
   "/api",
   "/dev",
+  "/check",
 ] as const;
 
 export function isPrivatePath(path: string): boolean {

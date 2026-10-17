@@ -1,5 +1,6 @@
 "use client";
 
+import { StallCheckSave } from "@/components/check/StallCheckSave";
 import {
   CAUTION_ABOVE_REPS,
   MAX_REPS,
@@ -115,6 +116,8 @@ export function OneRepMaxCalculator() {
                 )
               }
             />
+
+            <StallCheckSave lift={null} value={headline} unit={unit} basis="estimated max" source="1rm-calculator" />
 
             <SubHeading>Every formula</SubHeading>
             <DataTable

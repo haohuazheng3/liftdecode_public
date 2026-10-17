@@ -50,6 +50,11 @@ export type Post = {
   verdict: string;
   /** A level: one line beside the hero button */
   heroLine: string;
+  /**
+   * Archived: the page stays live at its URL but is noindex, left out of the sitemap, hubs, related lists
+   * and in-body links, so Google's small crawl budget goes to the pages that matter. Reversible: delete the flag.
+   */
+  archived: boolean;
 };
 
 export type PostPage = {
@@ -200,6 +205,7 @@ function parsePost(category: string, file: string): Post | null {
     tool: typeof data.tool === "string" ? data.tool.trim() : "",
     verdict: typeof data.verdict === "string" ? data.verdict.trim() : "",
     heroLine: typeof data.heroLine === "string" ? data.heroLine.trim() : "",
+    archived: data.archived === true,
   };
 }
 
@@ -230,14 +236,19 @@ function loadAll(): Post[] {
   return posts;
 }
 
-/** All visible posts, most recently updated first. Drafts are excluded in production. */
+/** All visible posts, most recently updated first. Drafts are excluded in production; archived posts are included. */
 export function getAllPosts(): Post[] {
   const hideDrafts = isProduction();
   return loadAll().filter((p) => !(hideDrafts && p.draft));
 }
 
+/** Posts that are listed and linked anywhere on the site: visible and not archived. */
+export function getListedPosts(): Post[] {
+  return getAllPosts().filter((p) => !p.archived);
+}
+
 export function getPostsByCategory(slug: string, page = 1, perPage = 12): PostPage {
-  const all = CATEGORY_SLUGS.has(slug) ? getAllPosts().filter((p) => p.category === slug) : [];
+  const all = CATEGORY_SLUGS.has(slug) ? getListedPosts().filter((p) => p.category === slug) : [];
   const total = all.length;
   const totalPages = Math.max(1, Math.ceil(total / perPage));
   const safePage = Math.min(Math.max(1, Math.floor(page)), totalPages);

@@ -34,7 +34,7 @@ export async function generateMetadata(props: PageProps<"/blog/[category]/[slug]
       images: ogImage,
     },
     // Drafts are visible only on preview / local builds; keep them out of any index anyway.
-    robots: post.draft ? { index: false, follow: false } : undefined,
+    robots: post.draft ? { index: false, follow: false } : post.archived ? { index: false, follow: true } : undefined,
   };
 }
 

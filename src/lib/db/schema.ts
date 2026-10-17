@@ -169,6 +169,35 @@ export const planProgress = pgTable(
   (t) => [uniqueIndex("plan_progress_unique").on(t.userId, t.assessmentId, t.stepKey)],
 );
 
+/**
+ * Free stall checks from the calculators: an anonymous number saved with a date and a random link, so the
+ * visitor can come back in four weeks and see whether it moved. No email, no account. A check-in closes the
+ * row (checked_*) and starts the next one (parent_id), so one link per four weeks keeps the loop going.
+ */
+export const stallChecks = pgTable(
+  "stall_checks",
+  {
+    id: text("id").primaryKey(),
+    token: text("token").notNull(),
+    /** bench | squat | deadlift | press | total | pullups | dbbench | legpress | other */
+    lift: text("lift").notNull(),
+    value: numeric("value", { precision: 10, scale: 2 }).notNull(),
+    unit: text("unit").notNull(), // kg | lb | reps
+    /** what the number is: "estimated max", "best set", "total" */
+    basis: text("basis").notNull(),
+    /** the calculator it came from (tool slug or page id) */
+    source: text("source").notNull(),
+    parentId: text("parent_id"),
+    checkAfter: timestamp("check_after", { withTimezone: true }).notNull(),
+    checkedAt: timestamp("checked_at", { withTimezone: true }),
+    checkedValue: numeric("checked_value", { precision: 10, scale: 2 }),
+    verdict: text("verdict"), // up | flat | down
+    nextId: text("next_id"),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [uniqueIndex("stall_checks_token_idx").on(t.token), index("stall_checks_created_idx").on(t.createdAt)],
+);
+
 /** Member plateau tracker: weekly numbers. */
 export const trackerEntries = pgTable(
   "tracker_entries",

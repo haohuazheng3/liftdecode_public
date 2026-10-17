@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { CATEGORIES, getAllPosts, getPostsByCategory, type Post } from "@/lib/blog";
+import { CATEGORIES, getListedPosts, getPostsByCategory, type Post } from "@/lib/blog";
 import { getAllTerms } from "@/lib/glossary";
 import { getAllToolPages } from "@/lib/tool-pages";
 import { LAUNCH_DATE, STATIC_ROUTES, absoluteUrl, isPrivatePath } from "@/lib/seo";
@@ -31,7 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   let posts: Post[] = [];
   try {
-    posts = getAllPosts().filter((p) => !p.draft);
+    posts = getListedPosts().filter((p) => !p.draft);
   } catch (e) {
     // The sitemap must still ship the static pages even if the blog index fails to read.
     console.error("[sitemap] could not load blog posts", e);

@@ -1,5 +1,6 @@
 "use client";
 
+import { StallCheckSave } from "@/components/check/StallCheckSave";
 import { RPE_COLUMNS, RTS_RPE_CHART, e1rmFromRpe, loadFromRpe, rpeToPercent } from "@/lib/tools/formulas";
 import { LOAD_STEP, roundToStep } from "@/lib/tools/units";
 import {
@@ -145,6 +146,7 @@ export function RpeCalculator() {
               />
               <MiniStat label="Reps in reserve" value={fmt(10 - targetRpe, 1)} note="at the target RPE" />
             </MiniStats>
+            <StallCheckSave lift={null} value={e1rm} unit={unit} basis="estimated max" source="rpe-calculator" />
             <Note>
               Target load rounded to the nearest {LOAD_STEP[unit]} {unit}. The chart is a starting point: its author, Mike
               Tuchscherer, recommends customizing it to your own lifts.
