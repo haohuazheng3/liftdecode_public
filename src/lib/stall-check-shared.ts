@@ -21,14 +21,14 @@ export const FLAT_BAND = 0.02;
 
 export const LIFT_INFO: Record<CheckLift, { label: string; noun: string; guide: { href: string; label: string } }> = {
   bench: { label: "Bench press", noun: "bench", guide: { href: "/blog/plateaus/bench-press-plateau", label: "Why a bench press stalls" } },
-  squat: { label: "Squat", noun: "squat", guide: { href: "/blog/strength/how-to-get-stronger", label: "How to get stronger after year one" } },
+  squat: { label: "Squat", noun: "squat", guide: { href: "/blog/strength/how-to-get-stronger", label: "Why you are not getting stronger" } },
   deadlift: { label: "Deadlift", noun: "deadlift", guide: { href: "/blog/strength/how-to-increase-deadlift", label: "When the deadlift won't budge" } },
-  press: { label: "Overhead press", noun: "press", guide: { href: "/blog/strength/how-to-get-stronger", label: "How to get stronger after year one" } },
-  total: { label: "Squat + bench + deadlift total", noun: "total", guide: { href: "/blog/strength/how-to-get-stronger", label: "How to get stronger after year one" } },
-  pullups: { label: "Pull-ups", noun: "pull-ups", guide: { href: "/blog/strength/how-to-get-stronger", label: "How to get stronger after year one" } },
+  press: { label: "Overhead press", noun: "press", guide: { href: "/blog/strength/how-to-get-stronger", label: "Why you are not getting stronger" } },
+  total: { label: "Squat + bench + deadlift total", noun: "total", guide: { href: "/blog/strength/how-to-get-stronger", label: "Why you are not getting stronger" } },
+  pullups: { label: "Pull-ups", noun: "pull-ups", guide: { href: "/blog/strength/how-to-get-stronger", label: "Why you are not getting stronger" } },
   dbbench: { label: "Dumbbell bench press", noun: "dumbbell press", guide: { href: "/blog/plateaus/bench-press-plateau", label: "Why a press stalls" } },
   legpress: { label: "Leg press", noun: "leg press", guide: { href: "/blog/plateaus/why-am-i-not-gaining-muscle", label: "Why muscle stops coming" } },
-  other: { label: "Lift", noun: "lift", guide: { href: "/blog/strength/how-to-get-stronger", label: "How to get stronger after year one" } },
+  other: { label: "Lift", noun: "lift", guide: { href: "/blog/strength/how-to-get-stronger", label: "Why you are not getting stronger" } },
 };
 
 export type Verdict = "up" | "flat" | "down";

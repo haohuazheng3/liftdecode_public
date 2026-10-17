@@ -6,6 +6,16 @@ import { SectionHeading } from "./SectionHeading";
  * pages lifters search for most. Also the homepage's only links into the content, which is how
  * search engines find and weigh those pages.
  */
+/** Problem pages: where a lifter who is stuck right now lands, one step from the diagnosis. */
+const STUCK: { href: string; label: string }[] = [
+  { href: "/blog/plateaus/why-am-i-not-gaining-muscle", label: "Not gaining muscle" },
+  { href: "/blog/strength/how-to-get-stronger", label: "Not getting stronger" },
+  { href: "/blog/plateaus/bench-press-plateau", label: "Bench stuck" },
+  { href: "/blog/plateaus/why-am-i-not-gaining-weight", label: "Scale won't move" },
+  { href: "/blog/plateaus/signs-of-overtraining", label: "Always tired, lifts falling" },
+  { href: "/blog/physique/natural-bodybuilding", label: "Near my natural limit?" },
+];
+
 const CHECKS: { href: string; label: string; text: string }[] = [
   { href: "/blog/strength/bench-press-standards", label: "Is your bench good?", text: "Standards by bodyweight, age and sex, with a checker." },
   { href: "/blog/strength/what-percent-of-men-can-bench-315", label: "How rare is 315?", text: "Where three plates puts you, from gym floor to meet." },
@@ -44,6 +54,18 @@ export function FreeChecks() {
           </li>
         ))}
       </ul>
+      <div className="slab-inset mt-4 p-4 sm:p-5">
+        <div className="eyebrow mb-2.5">Stuck right now? Start with yours</div>
+        <ul className="flex flex-wrap gap-2">
+          {STUCK.map((c) => (
+            <li key={c.href}>
+              <Link href={c.href} className="btn btn-ghost btn-sm">
+                {c.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
       <div className="mt-5 flex flex-wrap gap-2">
         <Link href="/tools" className="btn btn-quiet -ml-2">
           All calculators <span aria-hidden="true">→</span>
