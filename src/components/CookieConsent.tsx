@@ -1,26 +1,61 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { loadFlowGlance, readConsent } from "./Analytics";
+import { gpcEnabled, loadFlowGlance, readConsent, writeConsent, writeCookie } from "./Analytics";
 
-function setConsent(value: "all" | "essential") {
-  const expires = new Date(Date.now() + 180 * 24 * 3600 * 1000).toUTCString();
-  document.cookie = `ld_consent=${value}; path=/; expires=${expires}; SameSite=Lax; Secure`;
+/*
+ * Region-aware analytics consent. In the EU/EEA, UK and Switzerland — or anywhere /api/geo cannot
+ * place the visitor — FlowGlance waits for "Accept" in this banner. Everywhere else there is no
+ * banner: FlowGlance loads by default, and the footer's "Do not track me" (or a browser sending
+ * Global Privacy Control) turns it off. A choice already made in ld_consent always wins.
+ */
+
+/** Where /api/geo placed the visitor, kept 180 days so the lookup runs once per browser. */
+const REGION_COOKIE = "ld_region";
+type Region = "notice" | "optin";
+
+function readRegion(): Region | null {
+  const m = document.cookie.match(/(?:^|;\s*)ld_region=(notice|optin)(?:;|$)/);
+  return m ? (m[1] as Region) : null;
 }
 
-// The consent cookie is browser state. Reading it through useSyncExternalStore keeps
-// the server render and the hydration render identical (banner closed), then the
-// client re-renders with the real value — no setState-in-effect needed.
-const subscribe = () => () => {};
-const needsChoiceInBrowser = () => readConsent() === null;
-const needsChoiceOnServer = () => false;
+async function lookupRegion(): Promise<Region> {
+  const known = readRegion();
+  if (known) return known;
+  try {
+    const r = await fetch("/api/geo");
+    if (!r.ok) throw new Error(`geo ${r.status}`);
+    const g = (await r.json()) as { consentRequired?: boolean; country?: string | null };
+    const region: Region = g.consentRequired === false ? "notice" : "optin";
+    // remember only a placed visitor: an unknown location retries on the next visit
+    if (g.country) writeCookie(REGION_COOKIE, region);
+    return region;
+  } catch (e) {
+    // unknown location: ask, the conservative choice (not remembered, so the next visit retries)
+    console.warn("[consent] geo lookup failed; asking for opt-in", e);
+    return "optin";
+  }
+}
 
 export function CookieConsent() {
-  const needsChoice = useSyncExternalStore(subscribe, needsChoiceInBrowser, needsChoiceOnServer);
-  const [dismissed, setDismissed] = useState(false);
+  // Closed on the server and during hydration; opens only after the region lookup says so.
+  const [open, setOpen] = useState(false);
 
-  if (!needsChoice || dismissed) return null;
+  useEffect(() => {
+    if (readConsent() !== null) return; // "all" is loaded by <Analytics/>; "essential" loads nothing
+    let cancelled = false;
+    void lookupRegion().then((region) => {
+      if (cancelled) return;
+      if (region === "optin") setOpen(true);
+      else if (!gpcEnabled()) loadFlowGlance();
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  if (!open) return null;
 
   return (
     <div
@@ -44,8 +79,8 @@ export function CookieConsent() {
             type="button"
             className="btn btn-primary btn-sm flex-1"
             onClick={() => {
-              setConsent("all");
-              setDismissed(true);
+              writeConsent("all");
+              setOpen(false);
               loadFlowGlance(); // opt-in: the snippet starts now, not before
             }}
           >
@@ -56,8 +91,8 @@ export function CookieConsent() {
             className="btn btn-ghost btn-sm flex-1"
             onClick={() => {
               // nothing was loaded while the choice was open, so there is nothing to stop
-              setConsent("essential");
-              setDismissed(true);
+              writeConsent("essential");
+              setOpen(false);
             }}
           >
             Essential only

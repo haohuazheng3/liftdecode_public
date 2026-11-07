@@ -115,14 +115,15 @@ const GROUPS: { id: string; title: string; items: Faq[] }[] = [
       },
       {
         q: "What data do you collect, and who sees my answers?",
-        a: "Your answers and reports are stored in a Postgres database (Neon, US East) against your account, or against an anonymous cookie until you sign in. Stripe handles payment and we never see card numbers. Our analytics tool, FlowGlance, records page views, clicks, scrolling, journeys and errors, and — because deep capture is on — text typed into forms, images uploaded, and the signed-in email; it only runs if you accept it in the cookie banner. We do not sell data.",
+        a: "Your answers and reports are stored in a Postgres database (Neon, US East) against your account, or against an anonymous cookie until you sign in. Stripe handles payment and we never see card numbers. Our analytics tool, FlowGlance, records page views, clicks, scrolling, journeys and errors, and — because deep capture is on — text typed into forms, images uploaded, and the signed-in email; in the EU/EEA, UK and Switzerland it only runs if you accept it in the cookie banner, and everywhere else it runs by default and “Do not track me” in the footer turns it off. We do not sell data.",
         body: (
           <>
             Your answers and reports are stored in a Postgres database (Neon, US East) against your account, or against
             an anonymous cookie until you sign in. Stripe handles payment and we never see card numbers. Our analytics
             tool, FlowGlance, records page views, clicks, scrolling, journeys and errors, and — because deep capture is
-            on — text typed into forms, images uploaded, and the signed-in email; it only runs if you accept it in the
-            cookie banner. We do not sell data. Everything is spelled out in the <Link href="/privacy">privacy policy</Link>.
+            on — text typed into forms, images uploaded, and the signed-in email; in the EU/EEA, UK and Switzerland it
+            only runs if you accept it in the cookie banner, and everywhere else it runs by default and &ldquo;Do not
+            track me&rdquo; in the footer turns it off. We do not sell data. Everything is spelled out in the <Link href="/privacy">privacy policy</Link>.
           </>
         ),
       },

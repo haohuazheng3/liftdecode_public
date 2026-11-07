@@ -1,4 +1,15 @@
 import type { ComponentType } from "react";
+import { BenchProgramCalculator } from "./BenchProgramCalculator";
+import { BenchTimelineCalculator } from "./BenchTimelineCalculator";
+import { CreatineCalculator } from "./CreatineCalculator";
+import { MaintenanceCaloriesCalculator } from "./MaintenanceCaloriesCalculator";
+import { MuscleLossCalculator } from "./MuscleLossCalculator";
+import { MusclePotentialCalculator } from "./MusclePotentialCalculator";
+import { ProgressiveOverloadPlan } from "./ProgressiveOverloadPlan";
+import { SmolovJrCalculator } from "./SmolovJrCalculator";
+import { TrainingVolumeCalculator } from "./TrainingVolumeCalculator";
+import { WarmupCalculator } from "./WarmupCalculator";
+import { WendlerCalculator } from "./WendlerCalculator";
 import { BenchPressCalculator } from "./BenchPressCalculator";
 import { BodyRecompCalculator } from "./BodyRecompCalculator";
 import { BulkingCalorieCalculator } from "./BulkingCalorieCalculator";
@@ -30,9 +41,31 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "1rm-percentage-chart": PercentChart,
   "how-strong-am-i": HowStrongAmITool,
   "muscle-gain-macro-calculator": MacroCalculator,
+  "bench-press-program": BenchProgramCalculator,
+  "how-long-to-bench-225": BenchTimelineCalculator,
+  "creatine-calculator": CreatineCalculator,
+  "maintenance-calories-calculator": MaintenanceCaloriesCalculator,
+  "muscle-loss-calculator": MuscleLossCalculator,
+  "muscle-potential-calculator": MusclePotentialCalculator,
+  "progressive-overload-plan": ProgressiveOverloadPlan,
+  "smolov-jr-calculator": SmolovJrCalculator,
+  "training-volume-calculator": TrainingVolumeCalculator,
+  "warm-up-sets-calculator": WarmupCalculator,
+  "531-calculator": WendlerCalculator,
 };
 
 export {
+  BenchProgramCalculator,
+  BenchTimelineCalculator,
+  CreatineCalculator,
+  MaintenanceCaloriesCalculator,
+  MuscleLossCalculator,
+  MusclePotentialCalculator,
+  ProgressiveOverloadPlan,
+  SmolovJrCalculator,
+  TrainingVolumeCalculator,
+  WarmupCalculator,
+  WendlerCalculator,
   BenchPressCalculator,
   BodyRecompCalculator,
   BulkingCalorieCalculator,

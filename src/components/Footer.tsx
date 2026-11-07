@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LogoMark } from "./Logo";
+import { DoNotTrack } from "./DoNotTrack";
 import { CONTACT_EMAIL } from "@/lib/env";
 
 const COLS = [
@@ -67,6 +68,11 @@ export function Footer() {
                     </Link>
                   </li>
                 ))}
+                {c.title === "Legal" && (
+                  <li>
+                    <DoNotTrack />
+                  </li>
+                )}
               </ul>
             </div>
           ))}

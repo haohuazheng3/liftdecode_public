@@ -60,7 +60,7 @@ The site is designed for Vercel:
 - `vercel.json` registers three cron jobs (`/api/cron/backup`, `/api/cron/reconcile`, `/api/cron/gsc`). Vercel sends `CRON_SECRET` as a bearer token automatically once the variable exists.
 - The backup job writes `backups/<date>.json.gz` to R2 and deletes copies older than `BACKUP_RETENTION_DAYS` (30, in `src/lib/backup.ts`). The privacy policy quotes that window, so change both together.
 - Point a Stripe webhook at `/api/stripe/webhook` and a Clerk webhook at `/api/clerk/webhook`; put their signing secrets in the environment.
-- `/api/health` returns 200 when the database answers, the required variables are present and the error inbox is empty; use it for uptime monitoring.
+- `/api/health` returns 200 when the site can serve (the database answers and the required variables are present) and 503 otherwise; use it for uptime monitoring. Optional variables, Stripe mode and the number of unresolved errors are reported in the JSON but never fail the check. The nightly backup job also emails the owner a digest of unresolved errors (at most once per UTC day, none when the inbox is empty) through the mail worker.
 
 The mail worker in `infra/email-worker` is a separate Cloudflare Worker with its own `package.json`; see the comments in its `wrangler.toml` for the secrets it needs.
 

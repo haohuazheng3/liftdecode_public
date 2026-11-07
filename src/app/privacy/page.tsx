@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     "What LiftDecode collects (answers, reports, sign-in email, payment status, analytics), where it lives, who processes it, how long it is kept, how to delete it.",
 };
 
-const LAST_UPDATED = "2026-10-17";
+const LAST_UPDATED = "2026-10-31";
 
 const SECTIONS: LegalSection[] = [
   {
@@ -94,9 +94,27 @@ const SECTIONS: LegalSection[] = [
           <strong>deep capture switched on</strong>, it also records the <strong>text you type into forms</strong> on
           this site and <strong>images you upload</strong>, and once you are signed in it is told your{" "}
           <strong>email address</strong> so your sessions can be identified (mainly so we can exclude our own traffic
-          and follow up on a bug you report). FlowGlance runs only if you accept it in the cookie banner; choose
-          &ldquo;Essential only&rdquo; and it is not loaded. See{" "}
-          <a href="#cookies">Cookies</a> for how to change your mind later.
+          and follow up on a bug you report).
+        </p>
+        <p>
+          Whether FlowGlance runs by default depends on where you are, which we read from the country your IP address
+          belongs to (we do not store it):
+        </p>
+        <ul>
+          <li>
+            <strong>EU/EEA, UK and Switzerland</strong> — FlowGlance runs only if you choose &ldquo;Accept&rdquo; in
+            the cookie banner. Choose &ldquo;Essential only&rdquo; and it is never loaded. If we cannot tell where you
+            are, we treat you the same way.
+          </li>
+          <li>
+            <strong>Everywhere else</strong> — there is no banner and FlowGlance runs by default. You can turn it off at
+            any time with <strong>&ldquo;Do not track me&rdquo;</strong> in the footer of every page: it stores your
+            choice in the <code>ld_consent</code> cookie and FlowGlance is not loaded again in that browser. If your
+            browser sends a Global Privacy Control signal, we treat that as the same opt-out.
+          </li>
+        </ul>
+        <p>
+          See <a href="#cookies">Cookies</a> for the cookies involved and how to change your mind later.
         </p>
       </>
     ),
@@ -117,8 +135,12 @@ const SECTIONS: LegalSection[] = [
             aggregate patterns.
           </li>
           <li>
-            <strong>Your consent</strong> — for FlowGlance analytics. You can withdraw it at any time; see{" "}
-            <a href="#cookies">Cookies</a>.
+            <strong>Your consent</strong> — for FlowGlance analytics in the EU/EEA, UK and Switzerland. You can withdraw
+            it at any time with &ldquo;Do not track me&rdquo; in the footer; see <a href="#cookies">Cookies</a>.
+          </li>
+          <li>
+            <strong>Our legitimate interest in understanding how the site is used</strong> — for FlowGlance analytics
+            everywhere else, with an opt-out on every page (&ldquo;Do not track me&rdquo;) that we always honour.
           </li>
           <li>
             <strong>Legal obligations</strong> — keeping payment records for tax and accounting purposes.
@@ -147,7 +169,8 @@ const SECTIONS: LegalSection[] = [
             identifiers and status listed above.
           </li>
           <li>
-            <strong>FlowGlance</strong> — analytics, only with your consent, as described above.
+            <strong>FlowGlance</strong> — analytics: with your consent in the EU/EEA, UK and Switzerland, by default
+            with an opt-out everywhere else, as described above.
           </li>
           <li>
             <strong>Anthropic</strong> — writes your paid report. Only after you pay, your diagnosis answers and the
@@ -193,18 +216,24 @@ const SECTIONS: LegalSection[] = [
             come back to their result. Random token, no personal data, kept for 90 days.
           </li>
           <li>
-            <strong>ld_consent</strong> — remembers whether you accepted or declined analytics so the banner does not
-            reappear.
+            <strong>ld_consent</strong> — remembers whether you accepted analytics or turned them off (the banner, or
+            &ldquo;Do not track me&rdquo;), so the choice sticks. Kept for 180 days.
           </li>
           <li>
-            <strong>FlowGlance</strong> (analytics) — only if you accepted analytics in the banner; nothing is set
-            while the choice is still open. Used to tell one visit from another and to link sessions to your account
-            once signed in.
+            <strong>ld_region</strong> — remembers only whether your location needs the consent banner
+            (&ldquo;optin&rdquo; or &ldquo;notice&rdquo;), so we do not look it up on every visit. No country, no IP
+            address. Kept for 180 days.
+          </li>
+          <li>
+            <strong>FlowGlance</strong> (analytics) — set only while FlowGlance runs: after &ldquo;Accept&rdquo; in the
+            EU/EEA, UK and Switzerland, by default elsewhere unless you opted out. Used to tell one visit from another
+            and to link sessions to your account once signed in.
           </li>
         </ul>
         <p>
-          To change your choice, delete the <code>ld_consent</code> cookie in your browser and the banner will ask
-          again on your next visit. Blocking essential cookies will stop sign-in and checkout from working.
+          To turn analytics off, use &ldquo;Do not track me&rdquo; in the footer. To ask again from scratch, delete the{" "}
+          <code>ld_consent</code> cookie in your browser. Blocking essential cookies will stop sign-in and checkout from
+          working.
         </p>
       </>
     ),
@@ -334,10 +363,11 @@ export default function PrivacyPage() {
         "Sign-in is by email code through Clerk. No password. Payments are by Stripe; we never see card numbers.",
         "Your paid report is written by Anthropic's Claude from your answers, only after you pay. Your email, name and payment details are never sent to it.",
         <>
-          Analytics is FlowGlance, only if you accept it. With deep capture on, it records what you type into forms,
-          images you upload, and your signed-in email — not just page views.
+          Analytics is FlowGlance: opt-in in the EU/EEA, UK and Switzerland; on by default elsewhere, with &ldquo;Do
+          not track me&rdquo; in every page&rsquo;s footer. With deep capture on, it records what you type into
+          forms, images you upload, and your signed-in email — not just page views.
         </>,
-        "Five cookies in total: Clerk session, Stripe, ld_anon, ld_consent, FlowGlance. The first three are essential.",
+        "Six cookies in total: Clerk session, Stripe, ld_anon, ld_consent, ld_region, FlowGlance. The first three are essential.",
         <>
           Delete everything by emailing <a href="mailto:contact@liftdecode.com">contact@liftdecode.com</a>. We reply
           within 2 business days.

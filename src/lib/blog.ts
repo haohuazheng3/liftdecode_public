@@ -89,22 +89,12 @@ export const CATEGORIES: Category[] = [
   {
     slug: "programs",
     title: "Programs & splits",
-    h1: "Workout Splits and Programs: Which One, and When It Stalls",
-    keyword: "workout splits",
+    h1: "Lifting Programs: Which One to Run, and When It Stalls",
+    keyword: "lifting programs",
     description:
-      "Workout splits and classic programs compared: how PPL, upper/lower, bro splits, 5x5, 5/3/1 and GZCLP are built, who each suits, and where each one stalls.",
+      "Lifting programs compared: how 5x5, Starting Strength, GZCLP, 5/3/1, Texas Method and Smolov progress, who each suits, where each stalls, with calculators.",
     intro:
       "Every program works until it doesn't. What matters is knowing how yours progresses, where it runs out, and what to run next.",
-  },
-  {
-    slug: "form",
-    title: "Exercise form",
-    h1: "Exercise Form: Technique Fixes for the Big Lifts",
-    keyword: "exercise form",
-    description:
-      "Exercise form guides for the lifts that matter: setup, step-by-step technique and the form mistakes that cap your squat, bench, deadlift, press and rows.",
-    intro:
-      "Technique is a strength limiter long before it is a safety issue. These guides show what good form looks like and which mistakes stall each lift.",
   },
   {
     slug: "strength",

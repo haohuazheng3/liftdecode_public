@@ -8,6 +8,12 @@ import { stripeMode } from "@/lib/stripe";
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
+/**
+ * Uptime probe. 200 (`ok: true`) whenever the site can serve: the database
+ * answers and every required env var is present. Everything else (optional
+ * env, stripe mode, open errors, deployment) is reported but never blocks.
+ * Polled by .github/workflows/health.yml, which emails only on state changes.
+ */
 export async function GET() {
   const started = Date.now();
   const checks: Record<string, unknown> = {};
@@ -30,7 +36,10 @@ export async function GET() {
   // 3. stripe mode
   checks.stripe = { mode: stripeMode() };
 
-  // 4. unresolved errors
+  // 4. unresolved errors — informational only. They never make the endpoint
+  // non-200: the site still serves while the error inbox has open rows, and
+  // the owner hears about them once a day (sendErrorDigest, backup cron)
+  // instead of through the uptime alarm.
   try {
     const rows = await db
       .select({ n: sql<number>`count(*)::int` })
@@ -38,7 +47,6 @@ export async function GET() {
       .where(and(isNull(errorEvents.resolvedAt), eq(errorEvents.severity, "error")));
     const unresolved = rows[0]?.n ?? 0;
     checks.errors = { unresolved };
-    if (unresolved > 0) ok = false;
   } catch (e) {
     checks.errors = { unresolved: null, error: e instanceof Error ? e.message : String(e) };
   }

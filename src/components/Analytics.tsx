@@ -21,9 +21,38 @@ export function readConsent(): "all" | "essential" | null {
   return m[1] === "essential" ? "essential" : "all";
 }
 
-/** Fire a FlowGlance business event (no-op when the snippet is not loaded). */
+/** First-party cookie for 180 days (Secure on https only, so local http dev still works). */
+export function writeCookie(name: string, value: string) {
+  const secure = location.protocol === "https:" ? "; Secure" : "";
+  document.cookie = `${name}=${value}; Path=/; Max-Age=${180 * 24 * 3600}; SameSite=Lax${secure}`;
+}
+
+export function writeConsent(value: "all" | "essential") {
+  writeCookie(CONSENT_COOKIE, value);
+}
+
+/** The visitor turned analytics off (banner "Essential only" or the footer "Do not track me"). */
+export function analyticsDeclined(): boolean {
+  return readConsent() === "essential";
+}
+
+/** The browser sends Global Privacy Control: treated as an opt-out wherever analytics would load by default. */
+export function gpcEnabled(): boolean {
+  return typeof navigator !== "undefined" && (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true;
+}
+
+/**
+ * Turn analytics off from now on. FlowGlance cannot be unloaded from a running page, so if it
+ * is already running the page reloads and the reloaded page runs without it.
+ */
+export function declineAnalytics() {
+  writeConsent("essential");
+  if (SITE && document.querySelector('script[data-site="' + SITE + '"]')) window.location.reload();
+}
+
+/** Fire a FlowGlance business event (no-op when the snippet is not loaded or analytics were declined). */
 export function track(name: string, props?: Record<string, unknown>) {
-  if (typeof window === "undefined") return;
+  if (typeof window === "undefined" || analyticsDeclined()) return;
   try {
     window.fw?.("event", name, props ?? {});
   } catch (e) {
@@ -32,10 +61,9 @@ export function track(name: string, props?: Record<string, unknown>) {
 }
 
 /**
- * Inject the FlowGlance snippet once. Called only after the visitor accepted
- * analytics: on later visits from <Analytics/>, on the spot from the cookie
- * banner's "Accept". With deep capture on this is strictly opt-in, as the
- * privacy policy says.
+ * Inject the FlowGlance snippet once. Called when analytics are allowed: after "Accept" in the
+ * EU/EEA, UK and Switzerland (opt-in), or by default everywhere else unless the visitor opted out
+ * (CookieConsent decides; the privacy policy describes both).
  */
 export function loadFlowGlance(): void {
   if (!SITE || typeof document === "undefined") return;
@@ -49,10 +77,9 @@ export function loadFlowGlance(): void {
 }
 
 /**
- * Loads FlowGlance for visitors who accepted it in the cookie banner (nothing
- * loads while the choice is still open or was "essential only"), and
- * identifies signed-in users so the owner's own traffic can be filtered out
- * of the numbers.
+ * Loads FlowGlance for visitors who accepted it (CookieConsent handles the regions where it runs
+ * by default), and identifies signed-in users so the owner's own traffic can be filtered out of
+ * the numbers.
  */
 export function Analytics() {
   const { user, isLoaded } = useUser();

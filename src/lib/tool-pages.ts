@@ -41,6 +41,17 @@ export const TOOL_SLUGS: readonly string[] = [
   "1rm-percentage-chart",
   "how-strong-am-i",
   "muscle-gain-macro-calculator",
+  "creatine-calculator",
+  "training-volume-calculator",
+  "muscle-loss-calculator",
+  "muscle-potential-calculator",
+  "warm-up-sets-calculator",
+  "how-long-to-bench-225",
+  "progressive-overload-plan",
+  "smolov-jr-calculator",
+  "531-calculator",
+  "bench-press-program",
+  "maintenance-calories-calculator",
 ];
 
 let cache: ToolPage[] | null = null;
